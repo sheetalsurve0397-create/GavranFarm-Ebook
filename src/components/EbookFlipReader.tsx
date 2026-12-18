@@ -175,7 +175,7 @@ export function EbookFlipReader({
     <div
       aria-hidden="true"
       data-testid={`page-${pageIdx}-watermark-logo`}
-      className="ebook-watermark-overlay pointer-events-none absolute inset-0 z-20 flex select-none items-center justify-center"
+      className="ebook-watermark-overlay pointer-events-none fixed inset-0 z-20 flex select-none items-center justify-center"
     >
       <img
         src={logoSrc}
@@ -319,7 +319,6 @@ export function EbookFlipReader({
                 </div>
               </div>
             </div>
-            {renderWatermarkOverlay(pageIdx)}
             <EbookFooter />
           </div>
         );
@@ -357,7 +356,6 @@ export function EbookFlipReader({
               </>
             )}
           </div>
-          {renderWatermarkOverlay(pageIdx)}
           {unlocked && license && chapterIdx >= 1 && (
             <div className="license-watermark" data-testid={`chapter-${pageIdx}-watermark`}>
               Licensed to: {license.mobile || license.email || license.paymentId}
@@ -383,7 +381,6 @@ export function EbookFlipReader({
               ))}
             </div>
           </div>
-          {renderWatermarkOverlay(pageIdx)}
           {license && (
             <div className="license-watermark">
               Licensed to: {license.mobile || license.email || license.paymentId}
@@ -404,7 +401,6 @@ export function EbookFlipReader({
           ))}
           <p className="mt-6 text-right font-semibold">{INTRO_SIGN}</p>
         </div>
-        {renderWatermarkOverlay(pageIdx)}
         {license && (
           <div className="license-watermark">
             Licensed to: {license.mobile || license.email || license.paymentId}
@@ -420,8 +416,10 @@ export function EbookFlipReader({
       ref={stageRef}
       className="no-print mx-auto max-w-[218mm] scroll-mt-14 px-2.5 py-2.5 sm:px-6 sm:py-6"
     >
+      {page >= 1 && renderWatermarkOverlay(page)}
+
       {/* Slim Sticky Chapter Selector Bar */}
-      <div className="sticky top-0 z-20 mb-2.5 flex items-center gap-1.5 rounded-xl border border-[#E5D9C3] bg-white/95 px-2 py-1.5 shadow-sm backdrop-blur-xs sm:mb-4 sm:gap-2 sm:px-3 sm:py-2">
+      <div className="sticky top-0 z-30 mb-2.5 flex items-center gap-1.5 rounded-xl border border-[#E5D9C3] bg-white/95 px-2 py-1.5 shadow-sm backdrop-blur-xs sm:mb-4 sm:gap-2 sm:px-3 sm:py-2">
         <button
           type="button"
           onClick={goPrev}

@@ -93,7 +93,7 @@ function renderErrorPage() {
 }
 var serverEntryPromise;
 async function getServerEntry() {
-	if (!serverEntryPromise) serverEntryPromise = import("./server-DBCdYEzW.mjs").then((m) => m.default ?? m);
+	if (!serverEntryPromise) serverEntryPromise = import("./server-DGbQoLfx.mjs").then((m) => m.default ?? m);
 	return serverEntryPromise;
 }
 function normalizeMobile(raw) {

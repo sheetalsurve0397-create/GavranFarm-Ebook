@@ -81,7 +81,7 @@ describe("EbookFlipReader inside 3D flipbook reader", () => {
     expect(screen.getByText("📖 उघडण्यासाठी पुस्तकावर क्लिक करा")).toBeInTheDocument();
   });
 
-  it("renders a visible centered GavRan Farm watermark logo overlay inside every chapter card", () => {
+  it("renders a visible viewport-fixed centered GavRan Farm watermark logo overlay across chapter pages", () => {
     render(
       <EbookFlipReader
         coverSrc="/mock-cover.png"
@@ -107,7 +107,7 @@ describe("EbookFlipReader inside 3D flipbook reader", () => {
       const overlays = screen.getAllByTestId(`page-${pageNum}-watermark-logo`);
       const overlay = overlays[0]!;
       expect(overlay).toHaveClass(
-        "absolute",
+        "fixed",
         "inset-0",
         "flex",
         "items-center",

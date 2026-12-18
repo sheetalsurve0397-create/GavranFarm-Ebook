@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/routes-CtA1Yna3.js","assets/MotionEffects-Nx9Vf6m3.js","assets/demo-Cwzm5Wy9.js","assets/guide-DjylAkgI.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/routes-D47S8wC6.js","assets/MotionEffects-Nx9Vf6m3.js","assets/demo-Cwzm5Wy9.js","assets/guide-qUW3VxGe.js"])))=>i.map(i=>d[i]);
 import { $ as isNotFound, A as useRouter, B as rootRouteId, C as CONCLUSION, D as Link, E as ROI500, F as RouterCore, G as trimPathRight, H as invariant, I as defaultSerializeError, J as hasKeys, K as deepEqual, L as getLocationChangeInfo, M as require_jsx_runtime, N as _getAssetMatches, O as dummyMatchContext, P as hydrate, Q as redirect, S as FAQ_TITLE, T as INTRO_SIGN, U as cleanPath, V as encode, W as trimPathLeft, X as replaceEqualDeep$1, Y as isModuleNotFoundError, Z as parseRedirect, _ as BREEDS, a as UnlockModal, b as VACCINES, c as Lock, d as CircleCheck, et as require_react, f as createLucideIcon, g as BRAND$1, h as useEbookUnlock, i as RAZORPAY_LINKS, j as routerContext, k as matchContext, l as KeyRound, m as syncUrlUnlockToStorage, n as Reveal, nt as __toESM, o as ShieldAlert, p as buildUnlockWhatsAppUrl, q as escapeHtml, r as BuyModal, s as MessageCircle, tt as __commonJSMin, u as Crown, v as CHAPTERS, w as CONCLUSION_TITLE, x as FAQS, y as ROI } from "./MotionEffects-Nx9Vf6m3.js";
 //#region node_modules/scheduler/cjs/scheduler.production.js
 /**
@@ -19177,7 +19177,7 @@ var QueryClient = class {
 };
 //#endregion
 //#region src/styles.css?url
-var styles_default = "/assets/styles-DR08cbS1.css";
+var styles_default = "/assets/styles-DxYUKKHX.css";
 //#endregion
 //#region src/assets/file_0000000086908211a64ccbcdb0f72060.png
 var file_0000000086908211a64ccbcdb0f72060_default = "/assets/file_0000000086908211a64ccbcdb0f72060-cX3tAq8H.png";
@@ -19704,7 +19704,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 };
 //#endregion
 //#region src/routes/index.tsx
-var $$splitComponentImporter$2 = () => __vitePreload(() => import("./routes-CtA1Yna3.js"), __vite__mapDeps([0,1]));
+var $$splitComponentImporter$2 = () => __vitePreload(() => import("./routes-D47S8wC6.js"), __vite__mapDeps([0,1]));
 var Route$3 = createFileRoute("/")({
 	validateSearch: (search) => typeof search["unlock"] === "string" ? { unlock: search["unlock"] } : {},
 	head: () => ({ meta: [
@@ -20797,7 +20797,7 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 	const renderWatermarkOverlay = (pageIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		"aria-hidden": "true",
 		"data-testid": `page-${pageIdx}-watermark-logo`,
-		className: "ebook-watermark-overlay pointer-events-none absolute inset-0 z-20 flex select-none items-center justify-center",
+		className: "ebook-watermark-overlay pointer-events-none fixed inset-0 z-20 flex select-none items-center justify-center",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 			src: logoSrc,
 			alt: "",
@@ -20887,91 +20887,87 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 			const photo = CHAPTER_PHOTOS[chapterIdx];
 			if (!(chapterIdx === 0 || unlocked)) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative rounded-2xl border border-[#E5D9C3] bg-[#FAF8F2] p-4 text-[#111827] shadow-md sm:p-10",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "relative z-10",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "chapter-no",
-									children: ["धडा ", pageIdx]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-accent",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-										className: "size-3.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative z-10",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "chapter-no",
+								children: ["धडा ", pageIdx]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-accent",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+									className: "size-3.5",
+									"aria-hidden": "true"
+								}), "लॉक केलेला धडा"]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "mt-2 text-2xl font-extrabold text-[#0B2E21]",
+							children: c.title
+						}),
+						photo && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "chapter-photo-frame relative my-4 aspect-video w-full shadow-md",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChapterMedia, {
+								media: photo,
+								variant: "chapter",
+								lazy: true
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-foreground/80 px-3 py-1 text-xs font-bold text-background backdrop-blur-sm",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+									className: "size-3.5",
+									"aria-hidden": "true"
+								}), "प्रीमियम धडा"]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-5 rounded-2xl border border-primary/20 bg-secondary/75 p-6 text-center",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-accent/15 text-accent",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+										className: "size-7",
 										"aria-hidden": "true"
-									}), "लॉक केलेला धडा"]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "mt-2 text-2xl font-extrabold text-[#0B2E21]",
-								children: c.title
-							}),
-							photo && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "chapter-photo-frame relative my-4 aspect-video w-full shadow-md",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChapterMedia, {
-									media: photo,
-									variant: "chapter",
-									lazy: true
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-foreground/80 px-3 py-1 text-xs font-bold text-background backdrop-blur-sm",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-										className: "size-3.5",
-										"aria-hidden": "true"
-									}), "प्रीमियम धडा"]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-5 rounded-2xl border border-primary/20 bg-secondary/75 p-6 text-center",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-accent/15 text-accent",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-											className: "size-7",
-											"aria-hidden": "true"
-										})
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
-										className: "!mt-0 text-lg font-extrabold text-primary",
-										children: [
-											"धडा ",
-											pageIdx,
-											" वाचण्यासाठी लॉक आहे"
-										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-2 text-sm text-muted-foreground",
-										children: "संपूर्ण मार्गदर्शन, शास्त्रशुद्ध तक्ते व शेतकरी टिप्स वाचण्यासाठी पेमेंट आवश्यक आहे (किंवा ₹799 वार्षिक PRO प्लॅनमध्ये मोफत)."
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "mt-5 flex flex-wrap justify-center gap-3",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-											href: RAZORPAY_LINKS.ebook,
-											target: "_blank",
-											rel: "noopener noreferrer",
-											className: "inline-flex items-center justify-center gap-2 rounded-xl bg-success px-6 py-3 text-base font-bold text-primary-foreground shadow-lg transition hover:opacity-90",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-												className: "size-4",
-												"aria-hidden": "true"
-											}), "₹99 भरून ई-बुक खरेदी करा →"]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											onClick: onOpenUnlock,
-											className: "inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary bg-primary/10 px-5 py-3 text-sm font-bold text-primary transition hover:bg-primary/20",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, {
-												className: "size-4",
-												"aria-hidden": "true"
-											}), "ई-बुक अनलॉक करा"]
-										})]
 									})
-								]
-							})
-						]
-					}),
-					renderWatermarkOverlay(pageIdx),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EbookFooter, {})
-				]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
+									className: "!mt-0 text-lg font-extrabold text-primary",
+									children: [
+										"धडा ",
+										pageIdx,
+										" वाचण्यासाठी लॉक आहे"
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-2 text-sm text-muted-foreground",
+									children: "संपूर्ण मार्गदर्शन, शास्त्रशुद्ध तक्ते व शेतकरी टिप्स वाचण्यासाठी पेमेंट आवश्यक आहे (किंवा ₹799 वार्षिक PRO प्लॅनमध्ये मोफत)."
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-5 flex flex-wrap justify-center gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+										href: RAZORPAY_LINKS.ebook,
+										target: "_blank",
+										rel: "noopener noreferrer",
+										className: "inline-flex items-center justify-center gap-2 rounded-xl bg-success px-6 py-3 text-base font-bold text-primary-foreground shadow-lg transition hover:opacity-90",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+											className: "size-4",
+											"aria-hidden": "true"
+										}), "₹99 भरून ई-बुक खरेदी करा →"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: onOpenUnlock,
+										className: "inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary bg-primary/10 px-5 py-3 text-sm font-bold text-primary transition hover:bg-primary/20",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, {
+											className: "size-4",
+											"aria-hidden": "true"
+										}), "ई-बुक अनलॉक करा"]
+									})]
+								})
+							]
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EbookFooter, {})]
 			});
 			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
 				id: isLeaf ? void 0 : `dhada-${pageIdx}`,
@@ -21007,7 +21003,6 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 							})] })
 						]
 					}),
-					renderWatermarkOverlay(pageIdx),
 					unlocked && license && chapterIdx >= 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "license-watermark",
 						"data-testid": `chapter-${pageIdx}-watermark`,
@@ -21030,7 +21025,6 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 						}, q))
 					})]
 				}),
-				renderWatermarkOverlay(pageIdx),
 				license && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "license-watermark",
 					children: ["Licensed to: ", license.mobile || license.email || license.paymentId]
@@ -21052,7 +21046,6 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 						})
 					]
 				}),
-				renderWatermarkOverlay(pageIdx),
 				license && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "license-watermark",
 					children: ["Licensed to: ", license.mobile || license.email || license.paymentId]
@@ -21065,8 +21058,9 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 		ref: stageRef,
 		className: "no-print mx-auto max-w-[218mm] scroll-mt-14 px-2.5 py-2.5 sm:px-6 sm:py-6",
 		children: [
+			page >= 1 && renderWatermarkOverlay(page),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "sticky top-0 z-20 mb-2.5 flex items-center gap-1.5 rounded-xl border border-[#E5D9C3] bg-white/95 px-2 py-1.5 shadow-sm backdrop-blur-xs sm:mb-4 sm:gap-2 sm:px-3 sm:py-2",
+				className: "sticky top-0 z-30 mb-2.5 flex items-center gap-1.5 rounded-xl border border-[#E5D9C3] bg-white/95 px-2 py-1.5 shadow-sm backdrop-blur-xs sm:mb-4 sm:gap-2 sm:px-3 sm:py-2",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
@@ -21807,7 +21801,7 @@ function EbookPrint() {
 					children: ["Licensed to: ", license.mobile || license.email || license.paymentId]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-					className: "no-print relative z-20 border-b border-[#F59E0B]/35 bg-[#133322] text-white shadow-md",
+					className: "no-print relative z-30 border-b border-[#F59E0B]/35 bg-[#133322] text-white shadow-md",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "mx-auto flex max-w-[218mm] flex-col gap-1.5 px-3 py-2 sm:gap-2 sm:px-4 sm:py-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -21949,7 +21943,7 @@ function EbookPrint() {
 }
 //#endregion
 //#region src/routes/guide.tsx
-var $$splitComponentImporter = () => __vitePreload(() => import("./guide-DjylAkgI.js"), __vite__mapDeps([3,1]));
+var $$splitComponentImporter = () => __vitePreload(() => import("./guide-qUW3VxGe.js"), __vite__mapDeps([3,1]));
 var Route = createFileRoute("/guide")({
 	validateSearch: (search) => typeof search["unlock"] === "string" ? { unlock: search["unlock"] } : {},
 	head: () => ({ meta: [

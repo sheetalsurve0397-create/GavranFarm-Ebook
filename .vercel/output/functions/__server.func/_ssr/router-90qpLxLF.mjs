@@ -7,10 +7,10 @@ import { a as UnlockedBanner, n as CHAPTER_PHOTOS, o as file_0000000086908211a64
 import { t as Route$3 } from "./guide-CpchP0KJ.mjs";
 import { a as useOnlineStatus, i as useOfflineEbookSync, n as IMG_20261121_WA0000_3__default, o as usePWAInstall, r as Route$4, t as ChapterMedia } from "./ChapterMedia-DFypwfcQ.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-858iUM7-.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-90qpLxLF.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-BJFe0BKn.css";
+var styles_default = "/assets/styles-CF8jU7uI.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -1020,7 +1020,7 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 	const renderWatermarkOverlay = (pageIdx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		"aria-hidden": "true",
 		"data-testid": `page-${pageIdx}-watermark-logo`,
-		className: "ebook-watermark-overlay pointer-events-none absolute inset-0 z-20 flex select-none items-center justify-center",
+		className: "ebook-watermark-overlay pointer-events-none fixed inset-0 z-20 flex select-none items-center justify-center",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 			src: logoSrc,
 			alt: "",
@@ -1110,91 +1110,87 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 			const photo = CHAPTER_PHOTOS[chapterIdx];
 			if (!(chapterIdx === 0 || unlocked)) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative rounded-2xl border border-[#E5D9C3] bg-[#FAF8F2] p-4 text-[#111827] shadow-md sm:p-10",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "relative z-10",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "chapter-no",
-									children: ["धडा ", pageIdx]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-accent",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-										className: "size-3.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative z-10",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "chapter-no",
+								children: ["धडा ", pageIdx]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-accent",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+									className: "size-3.5",
+									"aria-hidden": "true"
+								}), "लॉक केलेला धडा"]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "mt-2 text-2xl font-extrabold text-[#0B2E21]",
+							children: c.title
+						}),
+						photo && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "chapter-photo-frame relative my-4 aspect-video w-full shadow-md",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChapterMedia, {
+								media: photo,
+								variant: "chapter",
+								lazy: true
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-foreground/80 px-3 py-1 text-xs font-bold text-background backdrop-blur-sm",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+									className: "size-3.5",
+									"aria-hidden": "true"
+								}), "प्रीमियम धडा"]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-5 rounded-2xl border border-primary/20 bg-secondary/75 p-6 text-center",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-accent/15 text-accent",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+										className: "size-7",
 										"aria-hidden": "true"
-									}), "लॉक केलेला धडा"]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "mt-2 text-2xl font-extrabold text-[#0B2E21]",
-								children: c.title
-							}),
-							photo && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "chapter-photo-frame relative my-4 aspect-video w-full shadow-md",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChapterMedia, {
-									media: photo,
-									variant: "chapter",
-									lazy: true
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-foreground/80 px-3 py-1 text-xs font-bold text-background backdrop-blur-sm",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-										className: "size-3.5",
-										"aria-hidden": "true"
-									}), "प्रीमियम धडा"]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-5 rounded-2xl border border-primary/20 bg-secondary/75 p-6 text-center",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-accent/15 text-accent",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-											className: "size-7",
-											"aria-hidden": "true"
-										})
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
-										className: "!mt-0 text-lg font-extrabold text-primary",
-										children: [
-											"धडा ",
-											pageIdx,
-											" वाचण्यासाठी लॉक आहे"
-										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-2 text-sm text-muted-foreground",
-										children: "संपूर्ण मार्गदर्शन, शास्त्रशुद्ध तक्ते व शेतकरी टिप्स वाचण्यासाठी पेमेंट आवश्यक आहे (किंवा ₹799 वार्षिक PRO प्लॅनमध्ये मोफत)."
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "mt-5 flex flex-wrap justify-center gap-3",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-											href: RAZORPAY_LINKS.ebook,
-											target: "_blank",
-											rel: "noopener noreferrer",
-											className: "inline-flex items-center justify-center gap-2 rounded-xl bg-success px-6 py-3 text-base font-bold text-primary-foreground shadow-lg transition hover:opacity-90",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-												className: "size-4",
-												"aria-hidden": "true"
-											}), "₹99 भरून ई-बुक खरेदी करा →"]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											onClick: onOpenUnlock,
-											className: "inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary bg-primary/10 px-5 py-3 text-sm font-bold text-primary transition hover:bg-primary/20",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, {
-												className: "size-4",
-												"aria-hidden": "true"
-											}), "ई-बुक अनलॉक करा"]
-										})]
 									})
-								]
-							})
-						]
-					}),
-					renderWatermarkOverlay(pageIdx),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EbookFooter, {})
-				]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
+									className: "!mt-0 text-lg font-extrabold text-primary",
+									children: [
+										"धडा ",
+										pageIdx,
+										" वाचण्यासाठी लॉक आहे"
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-2 text-sm text-muted-foreground",
+									children: "संपूर्ण मार्गदर्शन, शास्त्रशुद्ध तक्ते व शेतकरी टिप्स वाचण्यासाठी पेमेंट आवश्यक आहे (किंवा ₹799 वार्षिक PRO प्लॅनमध्ये मोफत)."
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-5 flex flex-wrap justify-center gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+										href: RAZORPAY_LINKS.ebook,
+										target: "_blank",
+										rel: "noopener noreferrer",
+										className: "inline-flex items-center justify-center gap-2 rounded-xl bg-success px-6 py-3 text-base font-bold text-primary-foreground shadow-lg transition hover:opacity-90",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+											className: "size-4",
+											"aria-hidden": "true"
+										}), "₹99 भरून ई-बुक खरेदी करा →"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: onOpenUnlock,
+										className: "inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary bg-primary/10 px-5 py-3 text-sm font-bold text-primary transition hover:bg-primary/20",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyRound, {
+											className: "size-4",
+											"aria-hidden": "true"
+										}), "ई-बुक अनलॉक करा"]
+									})]
+								})
+							]
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EbookFooter, {})]
 			});
 			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
 				id: isLeaf ? void 0 : `dhada-${pageIdx}`,
@@ -1230,7 +1226,6 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 							})] })
 						]
 					}),
-					renderWatermarkOverlay(pageIdx),
 					unlocked && license && chapterIdx >= 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "license-watermark",
 						"data-testid": `chapter-${pageIdx}-watermark`,
@@ -1253,7 +1248,6 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 						}, q))
 					})]
 				}),
-				renderWatermarkOverlay(pageIdx),
 				license && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "license-watermark",
 					children: ["Licensed to: ", license.mobile || license.email || license.paymentId]
@@ -1275,7 +1269,6 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 						})
 					]
 				}),
-				renderWatermarkOverlay(pageIdx),
 				license && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "license-watermark",
 					children: ["Licensed to: ", license.mobile || license.email || license.paymentId]
@@ -1288,8 +1281,9 @@ function EbookFlipReader({ coverSrc, logoSrc, supportEmail, unlocked, license, o
 		ref: stageRef,
 		className: "no-print mx-auto max-w-[218mm] scroll-mt-14 px-2.5 py-2.5 sm:px-6 sm:py-6",
 		children: [
+			page >= 1 && renderWatermarkOverlay(page),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "sticky top-0 z-20 mb-2.5 flex items-center gap-1.5 rounded-xl border border-[#E5D9C3] bg-white/95 px-2 py-1.5 shadow-sm backdrop-blur-xs sm:mb-4 sm:gap-2 sm:px-3 sm:py-2",
+				className: "sticky top-0 z-30 mb-2.5 flex items-center gap-1.5 rounded-xl border border-[#E5D9C3] bg-white/95 px-2 py-1.5 shadow-sm backdrop-blur-xs sm:mb-4 sm:gap-2 sm:px-3 sm:py-2",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
@@ -1602,7 +1596,7 @@ function EbookPrint() {
 					children: ["Licensed to: ", license.mobile || license.email || license.paymentId]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-					className: "no-print relative z-20 border-b border-[#F59E0B]/35 bg-[#133322] text-white shadow-md",
+					className: "no-print relative z-30 border-b border-[#F59E0B]/35 bg-[#133322] text-white shadow-md",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "mx-auto flex max-w-[218mm] flex-col gap-1.5 px-3 py-2 sm:gap-2 sm:px-4 sm:py-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {

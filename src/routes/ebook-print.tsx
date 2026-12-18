@@ -94,7 +94,7 @@ export function EbookPrint() {
             Licensed to: {license.mobile || license.email || license.paymentId}
           </div>
         )}
-        <header className="no-print relative z-20 border-b border-[#F59E0B]/35 bg-[#133322] text-white shadow-md">
+        <header className="no-print relative z-30 border-b border-[#F59E0B]/35 bg-[#133322] text-white shadow-md">
           <div className="mx-auto flex max-w-[218mm] flex-col gap-1.5 px-3 py-2 sm:gap-2 sm:px-4 sm:py-2.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
               <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:gap-2">

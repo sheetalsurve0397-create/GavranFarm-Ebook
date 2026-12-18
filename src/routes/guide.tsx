@@ -69,9 +69,16 @@ function Guide() {
     license,
     pendingActivation,
     pendingPlan,
+    manualUnlockRequired,
     dismissPendingActivation,
+    dismissManualUnlockRequired,
     activateEbook,
   } = useEbookUnlock(unlock);
+  const showUnlockModal = unlockOpen || (manualUnlockRequired && !unlocked);
+  const closeUnlockModal = () => {
+    setUnlockOpen(false);
+    dismissManualUnlockRequired();
+  };
   const ch1Photo = CHAPTER_PHOTOS[0];
   return (
     <main className="min-h-screen bg-[#FAF7F0] font-marathi text-[#133322]">
@@ -224,11 +231,12 @@ function Guide() {
         </div>
       </article>
       {open && <BuyModal product={EBOOK} onClose={() => setOpen(false)} />}
-      {unlockOpen && (
+      {showUnlockModal && (
         <UnlockModal
-          onClose={() => setUnlockOpen(false)}
+          blockedDirectUnlock={manualUnlockRequired}
+          onClose={closeUnlockModal}
           onOpenPayment={() => {
-            setUnlockOpen(false);
+            closeUnlockModal();
             setOpen(true);
           }}
         />

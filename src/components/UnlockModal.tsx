@@ -13,9 +13,11 @@ type UnlockMode = "ebook" | "yearly_pro";
 export function UnlockModal({
   onClose,
   onOpenPayment,
+  blockedDirectUnlock = false,
 }: {
   onClose: () => void;
   onOpenPayment?: () => void;
+  blockedDirectUnlock?: boolean;
 }) {
   const { unlockEbook, unlockWithYearlyPro } = useEbookUnlock();
   const [mode, setMode] = useState<UnlockMode>("ebook");
@@ -23,6 +25,7 @@ export function UnlockModal({
   // ₹99 E-book buyer state
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
+  const [paymentId, setPaymentId] = useState("");
 
   // ₹799 Yearly PRO user state
   const [proMobile, setProMobile] = useState("");
@@ -40,7 +43,7 @@ export function UnlockModal({
 
   const handleEbookSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const result = unlockEbook({ name, mobile });
+    const result = unlockEbook({ name, mobile, paymentId });
     if (!result.ok) {
       setError(result.error);
       return;
@@ -108,8 +111,12 @@ export function UnlockModal({
               <p>Licensed to: {licensedLabel}</p>
               {unlockedLicense.name && <p className="mt-0.5">नाव: {unlockedLicense.name}</p>}
               {unlockedLicense.email && <p className="mt-0.5">ईमेल: {unlockedLicense.email}</p>}
-              {unlockedLicense.planType === "yearly_pro" && (
+              {unlockedLicense.planType === "yearly_pro" ? (
                 <p className="mt-0.5">PRO कोड: {unlockedLicense.paymentId}</p>
+              ) : (
+                unlockedLicense.paymentId && (
+                  <p className="mt-0.5">Payment ID: {unlockedLicense.paymentId}</p>
+                )
               )}
             </div>
             <a
@@ -174,10 +181,27 @@ export function UnlockModal({
 
             {mode === "ebook" ? (
               <>
+                {blockedDirectUnlock && (
+                  <div
+                    role="note"
+                    className="mt-3 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-2.5 text-xs font-semibold text-amber-900"
+                  >
+                    <ShieldAlert
+                      className="mt-0.5 size-4 shrink-0 text-amber-700"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      डायरेक्ट ?unlock लिंक शेअर करून अनलॉक होत नाही. कृपया तुमचा वैध Razorpay Payment ID
+                      (pay_...) टाकून अनलॉक करा.
+                    </span>
+                  </div>
+                )}
+
                 <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                  पेमेंट पूर्ण झाल्यानंतर तुमचे <strong className="text-foreground">पूर्ण नाव</strong> आणि{" "}
-                  <strong className="text-foreground">10 अंकी मोबाईल नंबर</strong> टाकून सर्व 15 धडे
-                  कायमचे अनलॉक करा.
+                  पेमेंट पूर्ण झाल्यानंतर तुमचे <strong className="text-foreground">पूर्ण नाव</strong>,{" "}
+                  <strong className="text-foreground">10 अंकी मोबाईल नंबर</strong> आणि{" "}
+                  <strong className="text-foreground">Razorpay Payment ID (pay_...)</strong> टाकून
+                  सर्व 15 धडे कायमचे अनलॉक करा.
                 </p>
 
                 <form noValidate onSubmit={handleEbookSubmit} className="mt-3.5 space-y-3">
@@ -205,6 +229,21 @@ export function UnlockModal({
                       required
                       className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-normal focus:border-primary focus:outline-none"
                     />
+                  </label>
+
+                  <label className="block text-sm font-semibold text-foreground">
+                    Razorpay Payment ID (pay_...) *
+                    <input
+                      type="text"
+                      value={paymentId}
+                      onChange={(e) => setPaymentId(e.target.value)}
+                      placeholder="उदा. pay_Q1xYz9AbCdEf12"
+                      required
+                      className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 font-mono text-sm font-normal focus:border-primary focus:outline-none"
+                    />
+                    <span className="mt-1 block text-[11px] font-normal text-muted-foreground">
+                      Razorpay पावती / ईमेल / SMS मधील pay_ ने सुरू होणारा Payment ID टाका.
+                    </span>
                   </label>
 
                   {error && (

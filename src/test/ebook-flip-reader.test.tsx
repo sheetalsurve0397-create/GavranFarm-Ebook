@@ -80,4 +80,45 @@ describe("EbookFlipReader inside 3D flipbook reader", () => {
     fireEvent.click(screen.getAllByRole("button", { name: /मागील पान ←/ })[0]!);
     expect(screen.getByText("📖 उघडण्यासाठी पुस्तकावर क्लिक करा")).toBeInTheDocument();
   });
+
+  it("renders a visible centered GavRan Farm watermark logo overlay inside every chapter card", () => {
+    render(
+      <EbookFlipReader
+        coverSrc="/mock-cover.png"
+        logoSrc="/assets/IMG-20261121-WA0000(3)-Buk1WGUK.jpg"
+        supportEmail="support@gavranfarm.in"
+        unlocked={true}
+        license={{
+          name: "रमेश पाटील",
+          mobile: "9876543210",
+          paymentId: "pay_AbCdEf123456",
+          planType: "ebook",
+          unlockedAt: "2026-12-18T00:00:00.000Z",
+        }}
+        onOpenUnlock={vi.fn()}
+      />,
+    );
+
+    const chapterSelect = screen.getByLabelText("धडा 1 ते 15 निवडा");
+
+    // Check Chapters 1, 2, 15 and FAQ / Conclusion
+    for (const pageNum of [1, 2, 15, CHAPTERS.length + 1, CHAPTERS.length + 2]) {
+      fireEvent.change(chapterSelect, { target: { value: String(pageNum) } });
+      const overlays = screen.getAllByTestId(`page-${pageNum}-watermark-logo`);
+      const overlay = overlays[0]!;
+      expect(overlay).toHaveClass(
+        "absolute",
+        "inset-0",
+        "flex",
+        "items-center",
+        "justify-center",
+        "pointer-events-none",
+        "select-none",
+        "z-20",
+      );
+      const img = overlay.querySelector("img")!;
+      expect(img).toHaveAttribute("src", "/assets/IMG-20261121-WA0000(3)-Buk1WGUK.jpg");
+      expect(img).toHaveClass("opacity-[0.14]", "mix-blend-multiply", "w-[260px]", "sm:w-[310px]");
+    }
+  });
 });

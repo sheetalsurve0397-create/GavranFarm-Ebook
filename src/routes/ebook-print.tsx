@@ -47,10 +47,17 @@ export function EbookPrint() {
     license,
     pendingActivation,
     pendingPlan,
+    manualUnlockRequired,
     dismissPendingActivation,
+    dismissManualUnlockRequired,
     activateEbook,
   } = useEbookUnlock(unlock);
   const openUnlockPopup = () => setUnlockOpen(true);
+  const showUnlockModal = unlockOpen || (manualUnlockRequired && !unlocked);
+  const closeUnlockModal = () => {
+    setUnlockOpen(false);
+    dismissManualUnlockRequired();
+  };
 
   useOfflineEbookSync();
 
@@ -149,8 +156,8 @@ export function EbookPrint() {
 
             {!unlocked && (
               <span className="hidden w-full text-xs opacity-90 sm:block">
-                फक्त धडा 1 मोफत वाचण्यासाठी खुला आहे. पेमेंट केल्यानंतर &apos;ई-बुक अनलॉक करा&apos; वर नाव व
-                मोबाईल नंबर टाका.
+                फक्त धडा 1 मोफत वाचण्यासाठी खुला आहे. पेमेंट केल्यानंतर &apos;ई-बुक अनलॉक करा&apos; वर नाव,
+                मोबाईल नंबर व Razorpay Payment ID टाका.
               </span>
             )}
           </div>
@@ -169,11 +176,12 @@ export function EbookPrint() {
         />
 
         {buyProduct && <BuyModal product={buyProduct} onClose={() => setBuyProduct(null)} />}
-        {unlockOpen && (
+        {showUnlockModal && (
           <UnlockModal
-            onClose={() => setUnlockOpen(false)}
+            blockedDirectUnlock={manualUnlockRequired}
+            onClose={closeUnlockModal}
             onOpenPayment={() => {
-              setUnlockOpen(false);
+              closeUnlockModal();
               setBuyProduct(EBOOK);
             }}
           />

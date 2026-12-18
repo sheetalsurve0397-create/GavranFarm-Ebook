@@ -47,9 +47,17 @@ function Index() {
     license,
     pendingActivation,
     pendingPlan,
+    manualUnlockRequired,
     dismissPendingActivation,
+    dismissManualUnlockRequired,
     activateEbook,
   } = useEbookUnlock(unlock);
+
+  const showUnlockModal = unlockOpen || (manualUnlockRequired && !unlocked);
+  const closeUnlockModal = () => {
+    setUnlockOpen(false);
+    dismissManualUnlockRequired();
+  };
 
   const openEbookReader = () => {
     void navigate({ to: "/ebook-print" });
@@ -276,11 +284,12 @@ function Index() {
       </footer>
 
       {product && <BuyModal product={product} onClose={() => setProduct(null)} />}
-      {unlockOpen && (
+      {showUnlockModal && (
         <UnlockModal
-          onClose={() => setUnlockOpen(false)}
+          blockedDirectUnlock={manualUnlockRequired}
+          onClose={closeUnlockModal}
           onOpenPayment={() => {
-            setUnlockOpen(false);
+            closeUnlockModal();
             setProduct(EBOOK);
           }}
         />

@@ -171,6 +171,22 @@ export function EbookFlipReader({
     return "समारोप";
   };
 
+  const renderWatermarkOverlay = (pageIdx: number) => (
+    <div
+      aria-hidden="true"
+      data-testid={`page-${pageIdx}-watermark-logo`}
+      className="ebook-watermark-overlay pointer-events-none absolute inset-0 z-20 flex select-none items-center justify-center"
+    >
+      <img
+        src={logoSrc}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className="w-[260px] max-w-[74%] select-none opacity-[0.14] mix-blend-multiply sm:w-[310px]"
+      />
+    </div>
+  );
+
   const renderPageContent = (pageIdx: number, isLeaf = false) => {
     // Page 0: Clean Green Cover Card with ONLY the centered 3D book image openable
     if (pageIdx === 0) {
@@ -303,6 +319,7 @@ export function EbookFlipReader({
                 </div>
               </div>
             </div>
+            {renderWatermarkOverlay(pageIdx)}
             <EbookFooter />
           </div>
         );
@@ -311,7 +328,7 @@ export function EbookFlipReader({
       return (
         <article
           id={isLeaf ? undefined : `dhada-${pageIdx}`}
-          className="ebook-page !my-0 !w-full !min-h-0 rounded-2xl border border-[#E5D9C3] bg-[#FAF8F2] !px-4 !pt-4 !pb-12 text-[#111827] shadow-md sm:!px-12 sm:!pt-8 sm:!pb-16"
+          className="ebook-page relative !my-0 !w-full !min-h-0 rounded-2xl border border-[#E5D9C3] bg-[#FAF8F2] !px-4 !pt-4 !pb-12 text-[#111827] shadow-md sm:!px-12 sm:!pt-8 sm:!pb-16"
         >
           <div className="relative z-10">
             <div className="chapter-no">
@@ -340,13 +357,7 @@ export function EbookFlipReader({
               </>
             )}
           </div>
-          <img
-            src={logoSrc}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="page-watermark"
-          />
+          {renderWatermarkOverlay(pageIdx)}
           {unlocked && license && chapterIdx >= 1 && (
             <div className="license-watermark" data-testid={`chapter-${pageIdx}-watermark`}>
               Licensed to: {license.mobile || license.email || license.paymentId}
@@ -360,7 +371,7 @@ export function EbookFlipReader({
     // Page 16: FAQ (unlocked)
     if (pageIdx === CHAPTERS.length + 1) {
       return (
-        <article className="ebook-page !my-0 !w-full !min-h-0 rounded-2xl border border-[#E5D9C3] bg-[#FAF8F2] !px-5 !pt-6 !pb-16 text-[#111827] shadow-md sm:!px-12 sm:!pt-10 sm:!pb-20">
+        <article className="ebook-page relative !my-0 !w-full !min-h-0 rounded-2xl border border-[#E5D9C3] bg-[#FAF8F2] !px-5 !pt-6 !pb-16 text-[#111827] shadow-md sm:!px-12 sm:!pt-10 sm:!pb-20">
           <div className="relative z-10">
             <h2>{FAQ_TITLE}</h2>
             <div className="mt-4 space-y-4">
@@ -372,13 +383,7 @@ export function EbookFlipReader({
               ))}
             </div>
           </div>
-          <img
-            src={logoSrc}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="page-watermark"
-          />
+          {renderWatermarkOverlay(pageIdx)}
           {license && (
             <div className="license-watermark">
               Licensed to: {license.mobile || license.email || license.paymentId}
@@ -391,7 +396,7 @@ export function EbookFlipReader({
 
     // Page 17: Conclusion (unlocked)
     return (
-      <article className="ebook-page !my-0 !w-full !min-h-0 rounded-2xl border border-[#E5D9C3] bg-[#FAF8F2] !px-5 !pt-6 !pb-16 text-[#111827] shadow-md sm:!px-12 sm:!pt-10 sm:!pb-20">
+      <article className="ebook-page relative !my-0 !w-full !min-h-0 rounded-2xl border border-[#E5D9C3] bg-[#FAF8F2] !px-5 !pt-6 !pb-16 text-[#111827] shadow-md sm:!px-12 sm:!pt-10 sm:!pb-20">
         <div className="relative z-10">
           <h2>{CONCLUSION_TITLE}</h2>
           {CONCLUSION.map((t) => (
@@ -399,7 +404,7 @@ export function EbookFlipReader({
           ))}
           <p className="mt-6 text-right font-semibold">{INTRO_SIGN}</p>
         </div>
-        <img src={logoSrc} alt="" aria-hidden="true" draggable={false} className="page-watermark" />
+        {renderWatermarkOverlay(pageIdx)}
         {license && (
           <div className="license-watermark">
             Licensed to: {license.mobile || license.email || license.paymentId}

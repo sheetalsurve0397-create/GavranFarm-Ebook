@@ -7,6 +7,7 @@ export const CUSTOMER_NAME_STORAGE_KEY = "gavran_customer_name";
 export const CUSTOMER_MOBILE_STORAGE_KEY = "gavran_customer_mobile";
 export const PENDING_ACTIVATION_KEY = "pendingActivation";
 export const PENDING_ACTIVATION_PLAN_KEY = "pendingActivationPlan";
+export const MANUAL_UNLOCK_PROMPT_KEY = "manualUnlockPrompt";
 export const APP_PRO_STORAGE_KEY = "gavranfarm:pro:v1";
 const LEGACY_UNLOCK_STORAGE_KEY = "gavranfarm_ebook_unlocked";
 const LICENSE_EVENT = "gavranfarm:license-updated";
@@ -49,11 +50,33 @@ export function isValidYearlyProCode(raw: string): boolean {
   return Number.isFinite(num) && num >= 0 && num <= 29997 && num % 3 === 0;
 }
 
+export function isValidRazorpayPaymentId(raw: string): boolean {
+  return /^pay_[A-Za-z0-9]{6,}$/.test(raw.trim());
+}
+
 export function isValidPaymentId(raw: string): boolean {
   const id = raw.trim();
   if (!/^[A-Za-z0-9_-]+$/.test(id)) return false;
-  if (id.toLowerCase().startsWith("pay_") && id.length >= 6) return true;
+  if (isValidRazorpayPaymentId(id)) return true;
   return id.length >= 8;
+}
+
+export function isRazorpayReferrer(
+  referrer = typeof document !== "undefined" ? document.referrer : "",
+): boolean {
+  if (typeof referrer !== "string" || !referrer.trim()) return false;
+  try {
+    const parsed = new URL(referrer);
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host === "razorpay.com" ||
+      host.endsWith(".razorpay.com") ||
+      host === "rzp.io" ||
+      host.endsWith(".rzp.io")
+    );
+  } catch {
+    return /razorpay\.com|rzp\.io/i.test(referrer);
+  }
 }
 
 export function validateLicenseRecord(data: unknown): EbookLicense | null {
@@ -185,6 +208,8 @@ export function buildUnlockWhatsAppUrl(license: EbookLicense): string {
   if (license.email) lines.push(`ईमेल: ${license.email}`);
   if (license.planType === "yearly_pro" && license.paymentId) {
     lines.push(`PRO कोड: ${license.paymentId}`);
+  } else if (license.paymentId && isValidRazorpayPaymentId(license.paymentId)) {
+    lines.push(`Payment ID: ${license.paymentId}`);
   }
 
   return `https://wa.me/${BRAND.waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -203,6 +228,9 @@ function saveLicense(nextLicense: EbookLicense): UnlockResult {
     }
     window.localStorage.setItem(EBOOK_LICENSE_STORAGE_KEY, JSON.stringify(nextLicense));
     window.localStorage.removeItem(LEGACY_UNLOCK_STORAGE_KEY);
+    window.sessionStorage.removeItem(PENDING_ACTIVATION_KEY);
+    window.sessionStorage.removeItem(PENDING_ACTIVATION_PLAN_KEY);
+    window.sessionStorage.removeItem(MANUAL_UNLOCK_PROMPT_KEY);
   } catch {
     return { ok: false, error: "ब्राउझर स्टोरेज उपलब्ध नाही. कृपया नॉर्मल मोडमध्ये प्रयत्न करा." };
   }
@@ -324,15 +352,23 @@ export function capturePendingUrlUnlock(): UnlockPlanKind | null {
   if (!kind) return null;
 
   try {
-    window.history.replaceState({}, document.title, window.location.pathname);
+    const cleanUrl = `${window.location.pathname}${window.location.hash || ""}`;
+    window.history.replaceState({}, document.title, cleanUrl);
   } catch {
     // Ignore history replaceState restriction in constrained contexts
   }
 
   if (!readStoredLicense()) {
     try {
-      window.sessionStorage.setItem(PENDING_ACTIVATION_KEY, "true");
-      window.sessionStorage.setItem(PENDING_ACTIVATION_PLAN_KEY, kind);
+      if (isRazorpayReferrer()) {
+        window.sessionStorage.removeItem(MANUAL_UNLOCK_PROMPT_KEY);
+        window.sessionStorage.setItem(PENDING_ACTIVATION_KEY, "true");
+        window.sessionStorage.setItem(PENDING_ACTIVATION_PLAN_KEY, kind);
+      } else {
+        window.sessionStorage.removeItem(PENDING_ACTIVATION_KEY);
+        window.sessionStorage.removeItem(PENDING_ACTIVATION_PLAN_KEY);
+        window.sessionStorage.setItem(MANUAL_UNLOCK_PROMPT_KEY, "true");
+      }
     } catch {
       // Ignore sessionStorage restriction
     }
@@ -358,12 +394,23 @@ function readPendingActivationState(): { pending: boolean; plan: UnlockPlanKind 
   }
 }
 
+function readManualUnlockPromptState(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.sessionStorage.getItem(MANUAL_UNLOCK_PROMPT_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
 export function useEbookUnlock(_initialUnlockParam?: string): {
   unlocked: boolean;
   license: EbookLicense | null;
   pendingActivation: boolean;
   pendingPlan: UnlockPlanKind;
+  manualUnlockRequired: boolean;
   dismissPendingActivation: () => void;
+  dismissManualUnlockRequired: () => void;
   activateEbook: (input: { name: string; mobile: string }) => UnlockResult;
   unlockEbook: (input: { name: string; mobile: string; paymentId?: string }) => UnlockResult;
   unlockWithYearlyPro: (input: {
@@ -381,6 +428,7 @@ export function useEbookUnlock(_initialUnlockParam?: string): {
   });
   const [pendingActivation, setPendingActivation] = useState(false);
   const [pendingPlan, setPendingPlan] = useState<UnlockPlanKind>("pro799");
+  const [manualUnlockRequired, setManualUnlockRequired] = useState(false);
 
   useEffect(() => {
     clientHydrated = true;
@@ -392,18 +440,21 @@ export function useEbookUnlock(_initialUnlockParam?: string): {
         try {
           window.sessionStorage.removeItem(PENDING_ACTIVATION_KEY);
           window.sessionStorage.removeItem(PENDING_ACTIVATION_PLAN_KEY);
+          window.sessionStorage.removeItem(MANUAL_UNLOCK_PROMPT_KEY);
         } catch {
           // Ignore storage errors
         }
         setPendingActivation(false);
+        setManualUnlockRequired(false);
       } else {
         const nextPending = readPendingActivationState();
         setPendingActivation(nextPending.pending);
         setPendingPlan(nextPending.plan);
+        setManualUnlockRequired(readManualUnlockPromptState());
       }
     };
 
-    // Strip ?unlock=pro799 / ?unlock=ebook from browser bar immediately & trigger Customer Activation Modal
+    // Strip ?unlock=pro799 / ?unlock=ebook from browser bar immediately; allow auto-activation only from Razorpay referrer
     const capturedPlan = capturePendingUrlUnlock();
     sync();
 
@@ -493,6 +544,16 @@ export function useEbookUnlock(_initialUnlockParam?: string): {
     window.dispatchEvent(new Event(LICENSE_EVENT));
   }, []);
 
+  const dismissManualUnlockRequired = useCallback(() => {
+    try {
+      window.sessionStorage.removeItem(MANUAL_UNLOCK_PROMPT_KEY);
+    } catch {
+      // Ignore sessionStorage error
+    }
+    setManualUnlockRequired(false);
+    window.dispatchEvent(new Event(LICENSE_EVENT));
+  }, []);
+
   const activateEbook = useCallback(
     (input: { name: string; mobile: string }): UnlockResult => {
       const cleanName = input.name.trim();
@@ -561,18 +622,26 @@ export function useEbookUnlock(_initialUnlockParam?: string): {
         return { ok: false, error: "कृपया वैध 10 अंकी मोबाईल नंबर टाका (उदा. 9876543210)." };
       }
 
-      const rawCode = input.paymentId?.trim() ?? "";
-      const isProCode = Boolean(rawCode) && rawCode.toUpperCase() === computeYearlyProCode(mobile);
+      const rawPaymentId = input.paymentId?.trim() ?? "";
+      if (!isValidRazorpayPaymentId(rawPaymentId)) {
+        return {
+          ok: false,
+          error: "कृपया वैध Razorpay Payment ID टाका (उदा. pay_Q1xYz9AbCdEf12).",
+        };
+      }
+
       const nextLicense: EbookLicense = {
         name: cleanName,
         mobile,
-        paymentId: isProCode ? rawCode.toUpperCase() : rawCode || "EBOOK99",
-        planType: isProCode ? "yearly_pro" : "ebook",
+        paymentId: rawPaymentId,
+        planType: "ebook",
         unlockedAt: new Date().toISOString(),
       };
 
       const saved = saveLicense(nextLicense);
       if (saved.ok) {
+        setManualUnlockRequired(false);
+        setPendingActivation(false);
         setLicense(saved.license);
         if (typeof fetch === "function") {
           void fetch("/api/activate-ebook", {
@@ -581,7 +650,8 @@ export function useEbookUnlock(_initialUnlockParam?: string): {
             body: JSON.stringify({
               name: cleanName,
               mobile,
-              plan: isProCode ? "pro799" : "ebook",
+              plan: "ebook",
+              paymentId: rawPaymentId,
             }),
             keepalive: true,
           }).catch(() => {
@@ -685,7 +755,9 @@ export function useEbookUnlock(_initialUnlockParam?: string): {
     license,
     pendingActivation,
     pendingPlan,
+    manualUnlockRequired,
     dismissPendingActivation,
+    dismissManualUnlockRequired,
     activateEbook,
     unlockEbook,
     unlockWithYearlyPro,

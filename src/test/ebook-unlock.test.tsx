@@ -9,17 +9,33 @@ import {
   CUSTOMER_NAME_STORAGE_KEY,
   EBOOK_LICENSE_STORAGE_KEY,
   GAVRAN_UNLOCKED_KEY,
+  MANUAL_UNLOCK_PROMPT_KEY,
   PENDING_ACTIVATION_KEY,
   useEbookUnlock,
 } from "@/hooks/use-ebook-unlock";
 
-function UnlockFlowProbe({ initialUnlockParam }: { initialUnlockParam?: string }) {
+function setDocumentReferrer(value: string) {
+  Object.defineProperty(document, "referrer", {
+    configurable: true,
+    value,
+  });
+}
+
+function UnlockFlowProbe({
+  initialUnlockParam,
+  alwaysShowManualModal = false,
+}: {
+  initialUnlockParam?: string;
+  alwaysShowManualModal?: boolean;
+}) {
   const {
     unlocked,
     license,
     pendingActivation,
     pendingPlan,
+    manualUnlockRequired,
     dismissPendingActivation,
+    dismissManualUnlockRequired,
     activateEbook,
   } = useEbookUnlock(initialUnlockParam);
   return (
@@ -38,7 +54,12 @@ function UnlockFlowProbe({ initialUnlockParam }: { initialUnlockParam?: string }
           onClose={dismissPendingActivation}
         />
       )}
-      <UnlockModal onClose={() => {}} />
+      {(alwaysShowManualModal || (manualUnlockRequired && !unlocked)) && (
+        <UnlockModal
+          blockedDirectUnlock={manualUnlockRequired}
+          onClose={dismissManualUnlockRequired}
+        />
+      )}
     </div>
   );
 }
@@ -48,11 +69,12 @@ describe("Anti-piracy e-book unlock flow", () => {
     window.localStorage.clear();
     window.sessionStorage.clear();
     window.history.replaceState({}, "", "/ebook-print");
+    setDocumentReferrer("");
   });
 
   it("never unlocks via shared query parameters like ?unlock=gavran99", async () => {
     window.history.replaceState({}, "", "/ebook-print?unlock=gavran99");
-    render(<UnlockFlowProbe />);
+    render(<UnlockFlowProbe alwaysShowManualModal />);
 
     await waitFor(() => {
       expect(screen.getByTestId("status")).toHaveTextContent("locked");
@@ -60,15 +82,15 @@ describe("Anti-piracy e-book unlock flow", () => {
     expect(window.localStorage.getItem(EBOOK_LICENSE_STORAGE_KEY)).toBeNull();
   });
 
-  it("omits Payment ID input in UnlockModal and unlocks with valid Full Name + 10-digit mobile number", async () => {
+  it("requires Full Name, 10-digit mobile number, AND valid Razorpay Payment ID (pay_...) in UnlockModal", async () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
 
     try {
-      const { unmount } = render(<UnlockFlowProbe />);
+      const { unmount } = render(<UnlockFlowProbe alwaysShowManualModal />);
 
-      expect(screen.queryByLabelText(/Payment ID/i)).not.toBeInTheDocument();
+      expect(screen.getByLabelText(/Razorpay Payment ID/i)).toBeInTheDocument();
 
       fireEvent.change(screen.getByLabelText(/पूर्ण नाव/), { target: { value: "रमेश पाटील" } });
       fireEvent.change(screen.getByLabelText(/10 अंकी मोबाईल नंबर/), { target: { value: "12345" } });
@@ -77,8 +99,21 @@ describe("Anti-piracy e-book unlock flow", () => {
       expect(screen.getByRole("alert")).toHaveTextContent("10 अंकी मोबाईल नंबर");
       expect(screen.getByTestId("status")).toHaveTextContent("locked");
 
+      // Valid mobile but missing/invalid Payment ID must be rejected
       fireEvent.change(screen.getByLabelText(/10 अंकी मोबाईल नंबर/), {
         target: { value: "9876543210" },
+      });
+      fireEvent.change(screen.getByLabelText(/Razorpay Payment ID/i), {
+        target: { value: "invalid123" },
+      });
+      fireEvent.click(screen.getByRole("button", { name: /ई-बुक अनलॉक करा \(Unlock E-Book\)/ }));
+
+      expect(screen.getByRole("alert")).toHaveTextContent("Razorpay Payment ID");
+      expect(screen.getByTestId("status")).toHaveTextContent("locked");
+
+      // Valid pay_... Razorpay Payment ID unlocks permanently
+      fireEvent.change(screen.getByLabelText(/Razorpay Payment ID/i), {
+        target: { value: "pay_AbCdEf123456" },
       });
       fireEvent.click(screen.getByRole("button", { name: /ई-बुक अनलॉक करा \(Unlock E-Book\)/ }));
 
@@ -91,6 +126,7 @@ describe("Anti-piracy e-book unlock flow", () => {
       const stored = JSON.parse(window.localStorage.getItem(EBOOK_LICENSE_STORAGE_KEY) ?? "{}");
       expect(stored.mobile).toBe("9876543210");
       expect(stored.name).toBe("रमेश पाटील");
+      expect(stored.paymentId).toBe("pay_AbCdEf123456");
 
       const waLinks = screen.getAllByRole("link", { name: /WhatsApp/ });
       expect(waLinks.length).toBeGreaterThan(0);
@@ -98,11 +134,12 @@ describe("Anti-piracy e-book unlock flow", () => {
       expect(href).toContain("https://wa.me/919185266472?text=");
       expect(decodeURIComponent(href)).toContain("रमेश पाटील");
       expect(decodeURIComponent(href)).toContain("9876543210");
+      expect(decodeURIComponent(href)).toContain("pay_AbCdEf123456");
 
       // Different device/browser without localStorage remains locked
       unmount();
       window.localStorage.clear();
-      render(<UnlockFlowProbe />);
+      render(<UnlockFlowProbe alwaysShowManualModal />);
       expect(screen.getByTestId("status")).toHaveTextContent("locked");
     } finally {
       fetchSpy.mockRestore();
@@ -122,7 +159,7 @@ describe("Anti-piracy e-book unlock flow", () => {
       }),
     );
 
-    render(<UnlockFlowProbe />);
+    render(<UnlockFlowProbe alwaysShowManualModal />);
     await waitFor(() => {
       expect(screen.getByTestId("status")).toHaveTextContent("unlocked");
     });
@@ -130,7 +167,7 @@ describe("Anti-piracy e-book unlock flow", () => {
   });
 
   it("allows ₹799 Yearly PRO users to unlock free via PRO tab and rejects Monthly GF codes", async () => {
-    render(<UnlockFlowProbe />);
+    render(<UnlockFlowProbe alwaysShowManualModal />);
 
     fireEvent.click(screen.getByRole("tab", { name: /₹799 वार्षिक PRO/ }));
 
@@ -160,12 +197,32 @@ describe("Anti-piracy e-book unlock flow", () => {
     expect(stored.paymentId).toBe("PRO9630");
   });
 
-  it("strips ?unlock=pro799 immediately, opens Activate E-Book modal via pendingActivation, validates 10-digit mobile, and unlocks permanently with personalized badge", async () => {
+  it("blocks direct ?unlock=pro799 or ?unlock=ebook URL sharing without Razorpay referrer, strips query param, and opens UnlockModal requiring pay_... ID", async () => {
+    setDocumentReferrer("");
+    window.history.replaceState({}, "", "/?unlock=pro799");
+    render(<UnlockFlowProbe initialUnlockParam="pro799" />);
+
+    await waitFor(() => {
+      expect(window.location.search).toBe("");
+      expect(window.sessionStorage.getItem(PENDING_ACTIVATION_KEY)).toBeNull();
+      expect(window.sessionStorage.getItem(MANUAL_UNLOCK_PROMPT_KEY)).toBe("true");
+      expect(
+        screen.getByRole("dialog", { name: "ई-बुक अनलॉक करा (Unlock E-Book)" }),
+      ).toBeInTheDocument();
+    });
+
+    expect(screen.queryByRole("dialog", { name: "Activate E-Book" })).not.toBeInTheDocument();
+    expect(screen.getByTestId("status")).toHaveTextContent("locked");
+    expect(screen.getByLabelText(/Razorpay Payment ID/i)).toBeInTheDocument();
+  });
+
+  it("strips ?unlock=pro799 when referred by razorpay.com, opens Activate E-Book modal, validates 10-digit mobile, and unlocks permanently", async () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
 
     try {
+      setDocumentReferrer("https://pages.razorpay.com/pl_abc123");
       window.history.replaceState({}, "", "/?unlock=pro799");
       const { unmount } = render(<UnlockFlowProbe initialUnlockParam="pro799" />);
 
@@ -223,6 +280,7 @@ describe("Anti-piracy e-book unlock flow", () => {
 
       // Remains permanently unlocked on future visits without ?unlock=pro799
       unmount();
+      setDocumentReferrer("");
       render(<UnlockFlowProbe />);
       await waitFor(() => {
         expect(screen.getByTestId("status")).toHaveTextContent("unlocked");
@@ -233,12 +291,13 @@ describe("Anti-piracy e-book unlock flow", () => {
     }
   });
 
-  it("strips ?unlock=ebook immediately, opens Activate E-Book modal, and persists permanently after registration", async () => {
+  it("strips ?unlock=ebook when referred by rzp.io, opens Activate E-Book modal, and persists permanently after registration", async () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
 
     try {
+      setDocumentReferrer("https://rzp.io/rzp/MX0J38J");
       window.history.replaceState({}, "", "/?unlock=ebook");
       const { unmount } = render(<UnlockFlowProbe />);
 
@@ -271,6 +330,7 @@ describe("Anti-piracy e-book unlock flow", () => {
 
       // Remains permanently unlocked on future visits without ?unlock=ebook
       unmount();
+      setDocumentReferrer("");
       render(<UnlockFlowProbe />);
       await waitFor(() => {
         expect(screen.getByTestId("status")).toHaveTextContent("unlocked");

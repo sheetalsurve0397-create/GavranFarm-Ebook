@@ -370,11 +370,16 @@ async function handleActivateEbookRequest(request: Request): Promise<Response> {
       name?: unknown;
       mobile?: unknown;
       plan?: unknown;
+      paymentId?: unknown;
     };
 
     const cleanName = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
     const cleanMobile = typeof body.mobile === "string" ? normalizeMobile(body.mobile) : "";
     const cleanPlan = body.plan === "ebook" ? "ebook" : "pro799";
+    const cleanPaymentId =
+      typeof body.paymentId === "string" && isValidRazorpayPaymentId(body.paymentId)
+        ? body.paymentId.trim()
+        : undefined;
 
     if (cleanName.length < 2) {
       return Response.json({ ok: false, error: "कृपया तुमचे पूर्ण नाव लिहा." }, { status: 400 });
@@ -390,6 +395,7 @@ async function handleActivateEbookRequest(request: Request): Promise<Response> {
       name: cleanName,
       mobile: cleanMobile,
       plan: cleanPlan,
+      payment_id: cleanPaymentId,
       source: "ebook.gavranfarm.in",
       activated_at: new Date().toISOString(),
     };

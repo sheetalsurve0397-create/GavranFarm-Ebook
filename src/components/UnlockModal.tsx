@@ -191,8 +191,8 @@ export function UnlockModal({
                       aria-hidden="true"
                     />
                     <span>
-                      डायरेक्ट ?unlock लिंक शेअर करून अनलॉक होत नाही. कृपया तुमचा वैध Razorpay Payment ID
-                      (pay_...) टाकून अनलॉक करा.
+                      पेमेंट पूर्ण झाल्यावर तुमच्या पावतीवर किंवा SMS/ईमेलवर आलेला Razorpay Payment ID
+                      (pay_...) टाकून सर्व 15 धडे लगेच अनलॉक करा.
                     </span>
                   </div>
                 )}

@@ -46,7 +46,9 @@ function Demo() {
           </Link>
         </div>
         <div>
-          <span className="mt-6 inline-block rounded-full bg-[#133322] px-3 py-1 text-xs font-bold text-[#F59E0B]">⭐ स्मार्ट फार्म ट्रॅकर PRO</span>
+          <span className="mt-6 inline-block rounded-full bg-[#133322] px-3 py-1 text-xs font-bold text-[#F59E0B]">
+            ⭐ स्मार्ट फार्म ट्रॅकर PRO
+          </span>
         </div>
         <h1 className="mt-3 text-3xl font-extrabold text-[#133322]">6-पायऱ्यांचा मोफत डेमो</h1>
         <ol className="mt-8 space-y-4">
@@ -54,8 +56,13 @@ function Demo() {
             <li key={t}>
               <Reveal delayMs={i * 60}>
                 <div className="flex gap-4 rounded-2xl border border-[#E5D9C3] bg-white p-5 shadow-[0_6px_20px_-6px_rgba(19,51,34,0.1)] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#D97706] hover:shadow-md">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#133322] text-lg font-bold text-[#F59E0B]">{i + 1}</span>
-                  <div className="min-w-0"><h2 className="font-bold text-[#133322]">{t}</h2><p className="text-sm text-[#4A5D52]">{d}</p></div>
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#133322] text-lg font-bold text-[#F59E0B]">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-bold text-[#133322]">{t}</h2>
+                    <p className="text-sm text-[#4A5D52]">{d}</p>
+                  </div>
                 </div>
               </Reveal>
             </li>
@@ -74,7 +81,12 @@ function Demo() {
                 className="group inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#E5D9C3] bg-[#FAF7F0] px-5 py-3.5 text-base font-bold text-[#133322] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#D97706] hover:bg-[#F6F1E7] hover:shadow-md"
               >
                 <span>मासिक प्लॅन — ₹99 / महिना</span>
-                <span aria-hidden="true" className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5">→</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5"
+                >
+                  →
+                </span>
               </a>
               <a
                 href={RAZORPAY_LINKS.app}
@@ -83,7 +95,12 @@ function Demo() {
                 className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#133322] px-5 py-3.5 text-base font-bold text-white shadow-md transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#19432C] hover:shadow-xl"
               >
                 <span>⭐ वार्षिक प्लॅन — ₹799 / वर्ष (ई-बुक मोफत)</span>
-                <span aria-hidden="true" className="inline-block text-[#F59E0B] transition-transform duration-200 ease-out group-hover:translate-x-1.5">→</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block text-[#F59E0B] transition-transform duration-200 ease-out group-hover:translate-x-1.5"
+                >
+                  →
+                </span>
               </a>
             </div>
             <a
@@ -93,7 +110,12 @@ function Demo() {
               className="group cta-shimmer mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] px-5 py-3.5 text-base font-extrabold text-[#133322] shadow-md transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-xl"
             >
               <span>📘 ई-बुक खरेदी करा — ₹99</span>
-              <span aria-hidden="true" className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5">→</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5"
+              >
+                →
+              </span>
             </a>
             <a
               href="https://gavranfarm.in/#plans"

@@ -18,9 +18,9 @@ describe("E-book expansion", () => {
     expect(table).toBeDefined();
 
     const rows = new Map(table?.rows.map(([label, , value]) => [label, amount(value ?? "")]));
-    const expenses = ["८,७५०", "४०,०००", "१,०५,६००", "१२,५००", "७,५००", "९,०००"]
+    const expenses = ["8,750", "40,000", "1,05,600", "12,500", "7,500", "9,000"]
       .reduce((sum, value) => sum + amount(value), 0);
-    const income = ["४४,८५०", "२,८१,२५०", "३१,६८०", "५,०००"]
+    const income = ["44,850", "2,81,250", "31,680", "5,000"]
       .reduce((sum, value) => sum + amount(value), 0);
 
     expect(rows.get("एकूण खर्च")).toBe(expenses);

@@ -11,6 +11,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { syncUrlUnlockToStorage } from "../hooks/use-ebook-unlock";
+import { useOfflineEbookSync } from "../hooks/use-pwa-offline";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -81,11 +83,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#133322" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "apple-mobile-web-app-title", content: "GavRan Book" },
       { title: "GavRan Farm — गावरान कुक्कुटपालन ई-बुक" },
-      { name: "description", content: "शितल सुर्वे लिखित १५ धड्यांची गावरान कुक्कुटपालन मार्गदर्शिका." },
+      { name: "description", content: "शितल सुर्वे लिखित 15 धड्यांची गावरान कुक्कुटपालन मार्गदर्शिका." },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "GavRan Farm — गावरान कुक्कुटपालन ई-बुक" },
-      { property: "og:description", content: "शितल सुर्वे लिखित १५ धड्यांची गावरान कुक्कुटपालन मार्गदर्शिका." },
+      {
+        property: "og:description",
+        content: "शितल सुर्वे लिखित 15 धड्यांची गावरान कुक्कुटपालन मार्गदर्शिका.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -93,11 +103,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
@@ -123,6 +139,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    syncUrlUnlockToStorage();
+  }, []);
+
+  useOfflineEbookSync();
 
   return (
     <QueryClientProvider client={queryClient}>

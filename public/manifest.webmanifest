@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "GavRan Farm E-Book",
+  "short_name": "GavRan Book",
+  "description": "15 धड्यांची संपूर्ण गावरान कुक्कुटपालन मार्गदर्शिका — ऑफलाइन इन-ॲप ई-बुक रीडर.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#133322",
+  "background_color": "#F6F1E7",
+  "lang": "mr",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

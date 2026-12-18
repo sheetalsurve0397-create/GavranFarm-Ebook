@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const MARQUEE_TEXT =
-  "१५ व्यावहारिक धडे ✦ अस्सल गावरान जाती ✦ संपूर्ण लसीकरण वेळापत्रक ✦ १०० पिल्लांचे नफा गणित ✦ फक्त ₹९९ ✦";
+  "15 व्यावहारिक धडे ✦ अस्सल गावरान जाती ✦ संपूर्ण लसीकरण वेळापत्रक ✦ 100 पिल्लांचे नफा गणित ✦ फक्त ₹99 ✦";
 
 export function MarqueeStrip() {
   return (

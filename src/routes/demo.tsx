@@ -6,9 +6,9 @@ export const Route = createFileRoute("/demo")({
   head: () => ({
     meta: [
       { title: "Smart App PRO मोफत डेमो | GavRan Farm" },
-      { name: "description", content: "GavRan Farm Smart App PRO चा ६ पायऱ्यांचा मोफत डेमो." },
+      { name: "description", content: "GavRan Farm Smart App PRO चा 6 पायऱ्यांचा मोफत डेमो." },
       { property: "og:title", content: "Smart App PRO डेमो | GavRan Farm" },
-      { property: "og:description", content: "६ सोप्या पायऱ्यांत फार्म व्यवस्थापन." },
+      { property: "og:description", content: "6 सोप्या पायऱ्यांत फार्म व्यवस्थापन." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -48,7 +48,7 @@ function Demo() {
         <div>
           <span className="mt-6 inline-block rounded-full bg-[#133322] px-3 py-1 text-xs font-bold text-[#F59E0B]">⭐ स्मार्ट फार्म ट्रॅकर PRO</span>
         </div>
-        <h1 className="mt-3 text-3xl font-extrabold text-[#133322]">६-पायऱ्यांचा मोफत डेमो</h1>
+        <h1 className="mt-3 text-3xl font-extrabold text-[#133322]">6-पायऱ्यांचा मोफत डेमो</h1>
         <ol className="mt-8 space-y-4">
           {STEPS.map(([t, d], i) => (
             <li key={t}>

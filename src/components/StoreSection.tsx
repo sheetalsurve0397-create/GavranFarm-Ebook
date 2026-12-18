@@ -80,7 +80,7 @@ function Price({
 
 export function StoreSection({
   onBuy: _onBuy,
-  onUnlock,
+  onUnlock: _onUnlock,
   unlocked = false,
 }: {
   onBuy?: (p: Product) => void;
@@ -102,9 +102,9 @@ export function StoreSection({
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
+        <div className="mt-10 space-y-10">
           <Reveal>
-            <article className="relative grid h-full gap-6 rounded-3xl border-2 border-[#E5D9C3] bg-white p-6 text-[#133322] shadow-[0_12px_34px_-10px_rgba(19,51,34,0.14)] transition-transform duration-300 ease-out hover:-translate-y-1 sm:grid-cols-[200px_minmax(0,1fr)] md:p-8">
+            <article className="relative grid gap-6 rounded-3xl border-2 border-[#E5D9C3] bg-white p-6 text-[#133322] shadow-[0_12px_34px_-10px_rgba(19,51,34,0.14)] transition-transform duration-300 ease-out hover:-translate-y-1 sm:grid-cols-[200px_minmax(0,1fr)] md:p-8">
               <div className="relative mx-auto w-44 sm:w-full">
                 <span className="glow-gold absolute -top-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#F59E0B] px-3 py-1 text-xs font-extrabold text-[#133322]">
                   🔥 सर्वोत्तम विक्री (Best Seller)
@@ -174,15 +174,6 @@ export function StoreSection({
                         →
                       </span>
                     </a>
-                    {onUnlock && (
-                      <button
-                        type="button"
-                        onClick={onUnlock}
-                        className="mt-2.5 w-full rounded-xl border-2 border-[#133322]/25 bg-[#FAF7F0] px-6 py-2.5 text-sm font-bold text-[#133322] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:bg-[#F6F1E7] hover:shadow-md"
-                      >
-                        🔓 पेमेंट केले आहे? ई-बुक अनलॉक करा (Unlock E-Book)
-                      </button>
-                    )}
                     <Link
                       to="/ebook-print"
                       className="group mt-3 flex items-center justify-center gap-2 rounded-xl border border-[#E5D9C3] bg-[#FAF7F0] px-6 py-2.5 text-center font-bold text-[#133322] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:bg-[#F6F1E7] hover:shadow-sm"
@@ -202,58 +193,136 @@ export function StoreSection({
           </Reveal>
 
           <Reveal delayMs={110}>
-            <article className="flex h-full flex-col rounded-3xl border-2 border-[#E5D9C3] bg-white p-6 text-[#133322] shadow-[0_12px_34px_-10px_rgba(19,51,34,0.14)] transition-transform duration-300 ease-out hover:-translate-y-1 md:p-8">
-              <span className="self-start rounded-full bg-[#133322] px-3 py-1 text-xs font-bold text-[#F59E0B]">
-                ⭐ स्मार्ट फार्म ट्रॅकर PRO
-              </span>
-              <h3 className="mt-4 text-xl font-extrabold leading-snug text-[#133322] md:text-2xl">
-                GavRan Farm Smart App PRO{" "}
-                <span className="block text-base font-semibold text-[#3D5245]">
-                  संपूर्ण फार्म व्यवस्थापन
+            <div className="space-y-6">
+              <div className="text-center">
+                <span className="inline-block rounded-full bg-[#133322] px-3.5 py-1 text-xs font-bold text-[#F59E0B]">
+                  ⭐ स्मार्ट फार्म ट्रॅकर PRO
                 </span>
-              </h3>
-              <Checks items={APP_POINTS} />
-              <div className="mt-auto">
-                <Price old={999} now={799} suffix="/ वर्ष" pill="मोफत ई-बुकसह" />
-                <a
-                  href={RAZORPAY_LINKS.app}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#133322] px-6 py-3.5 text-lg font-bold text-white shadow-lg transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:bg-[#19432C] hover:shadow-xl active:scale-[0.99]"
-                >
-                  <span>वार्षिक PRO घ्या (₹799 + मोफत ई-बुक)</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5"
-                  >
-                    →
+                <h3 className="mt-3 text-2xl font-extrabold leading-snug text-[#133322] md:text-3xl">
+                  GavRan Farm Smart App PRO{" "}
+                  <span className="block text-base font-semibold text-[#3D5245]">
+                    संपूर्ण फार्म व्यवस्थापन
                   </span>
-                </a>
-                <a
-                  href={RAZORPAY_LINKS["app-monthly"]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#133322]/25 bg-[#FAF7F0] px-6 py-3 text-base font-bold text-[#133322] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#D97706] hover:bg-[#F6F1E7] hover:shadow-md"
-                >
-                  <span>मासिक PRO प्लॅन (₹99 / महिना)</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5"
-                  >
-                    →
+                </h3>
+              </div>
+
+              <div className="grid gap-6 md:grid-cols-2">
+                {/* 1) Monthly PRO Plan */}
+                <article className="flex h-full flex-col rounded-3xl border border-[#F59E0B]/40 bg-gradient-to-br from-[#133322] to-[#19442E] p-6 text-white shadow-[0_14px_34px_-10px_rgba(19,51,34,0.35)] transition-transform duration-300 ease-out hover:-translate-y-1 md:p-8">
+                  <span className="self-start rounded-full border border-[#FDE047]/40 bg-white/10 px-3 py-1 text-xs font-bold text-[#FDE047]">
+                    लवचिक मासिक प्लॅन
                   </span>
-                </a>
+                  <h4 className="mt-4 text-xl font-extrabold text-white md:text-2xl">
+                    मासिक PRO प्लॅन
+                  </h4>
+                  <p className="mt-1 text-sm font-medium text-white/80">
+                    GavRan Farm Smart App PRO — संपूर्ण फार्म व्यवस्थापन
+                  </p>
+
+                  <div className="mt-5 flex items-baseline gap-2">
+                    <span className="text-4xl font-extrabold text-[#FDE047]">₹99</span>
+                    <span className="text-base font-semibold text-white/85">/ महिना</span>
+                  </div>
+
+                  <ul className="mt-5 space-y-2.5">
+                    {APP_POINTS.slice(0, 3).map((t) => (
+                      <li key={t} className="flex gap-2.5 text-sm leading-relaxed text-white/95">
+                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#F59E0B]/20 text-xs font-bold text-[#FDE047] ring-1 ring-[#F59E0B]/45">
+                          ✓
+                        </span>
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto pt-6">
+                    <a
+                      href={RAZORPAY_LINKS["app-monthly"]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#F59E0B]/80 bg-white/10 px-6 py-3.5 text-base font-bold text-white shadow-md transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#F59E0B] hover:text-[#133322] hover:shadow-xl active:scale-[0.99]"
+                    >
+                      <span>मासिक PRO प्लॅन (₹99 / महिना)</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block text-[#FDE047] transition-transform duration-200 ease-out group-hover:translate-x-1.5 group-hover:text-[#133322]"
+                      >
+                        →
+                      </span>
+                    </a>
+                  </div>
+                </article>
+
+                {/* 2) Yearly PRO Plan (Combo) */}
+                <article className="relative flex h-full flex-col rounded-3xl border-2 border-[#F59E0B] bg-gradient-to-br from-[#0E281B] via-[#133322] to-[#1A4B32] p-6 text-white shadow-[0_18px_42px_-10px_rgba(245,158,11,0.35)] ring-1 ring-[#FDE047]/35 transition-transform duration-300 ease-out hover:-translate-y-1 md:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="glow-gold rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FDE047] px-3.5 py-1 text-xs font-extrabold text-[#133322]">
+                      सर्वोत्तम ऑफर (Combo)
+                    </span>
+                    <span className="rounded-full border border-[#FDE047]/40 bg-[#F59E0B]/15 px-3 py-1 text-xs font-bold text-[#FDE047]">
+                      मोफत ई-बुकसह
+                    </span>
+                  </div>
+
+                  <h4 className="mt-4 text-xl font-extrabold text-white md:text-2xl">
+                    वार्षिक PRO प्लॅन
+                  </h4>
+                  <p className="mt-1 text-sm font-medium text-white/80">
+                    GavRan Farm Smart App PRO — संपूर्ण फार्म व्यवस्थापन
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap items-baseline gap-3">
+                    <span className="text-lg font-semibold text-white/60 line-through">₹999</span>
+                    <span className="text-4xl font-extrabold text-[#FDE047]">₹799</span>
+                    <span className="text-base font-semibold text-white/85">/ वर्ष</span>
+                  </div>
+
+                  <div className="mt-4 rounded-2xl border-2 border-[#F59E0B] bg-gradient-to-r from-[#F59E0B]/25 to-[#FDE047]/15 px-4 py-3 text-sm font-extrabold text-[#FDE047] shadow-inner">
+                    🎁 मोफत बोनस समाविष्ट: ₹99 चे ई-बुक मोफत!
+                  </div>
+
+                  <ul className="mt-5 space-y-2.5">
+                    {APP_POINTS.map((t) => (
+                      <li key={t} className="flex gap-2.5 text-sm leading-relaxed text-white/95">
+                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#F59E0B] text-xs font-extrabold text-[#133322]">
+                          ✓
+                        </span>
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto pt-6">
+                    <a
+                      href={RAZORPAY_LINKS.app}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group cta-shimmer flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#D97706] px-6 py-3.5 text-lg font-extrabold text-[#133322] shadow-lg transition-all duration-200 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-xl active:scale-[0.99]"
+                    >
+                      <span>वार्षिक PRO घ्या (₹799 + मोफत ई-बुक)</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5"
+                      >
+                        →
+                      </span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+
+              <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <a
                   href="https://gavranfarm.in/#plans"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2.5 block cursor-pointer text-center text-xs font-bold text-[#133322] underline-offset-4 transition hover:text-[#B45309] hover:underline"
+                  className="cursor-pointer text-sm font-bold text-[#133322] underline-offset-4 transition hover:text-[#B45309] hover:underline"
                 >
                   PRO सदस्यत्व प्लॅन्स पहा (gavranfarm.in/#plans) ↗
                 </a>
                 <Link
                   to="/demo"
-                  className="group mt-3 flex items-center justify-center gap-2 rounded-xl border border-[#E5D9C3] bg-[#FAF7F0] px-6 py-3 text-center font-bold text-[#133322] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:bg-[#F6F1E7] hover:shadow-sm"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl border border-[#E5D9C3] bg-white px-6 py-2.5 text-center text-sm font-bold text-[#133322] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:bg-[#FAF7F0] hover:shadow-sm"
                 >
                   <span>6-पायऱ्यांचा मोफत डेमो पहा</span>
                   <span
@@ -264,7 +333,7 @@ export function StoreSection({
                   </span>
                 </Link>
               </div>
-            </article>
+            </div>
           </Reveal>
         </div>
         <p className="mt-6 text-center text-sm font-medium text-[#3D5245]">

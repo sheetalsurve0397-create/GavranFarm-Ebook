@@ -195,16 +195,6 @@ function Index() {
             <h2 className="text-2xl font-extrabold text-[#133322]">
               {unlocked ? "15 धडे (सर्व धडे अनलॉक झाले आहेत)" : "15 धडे (धडा 1 मोफत • धडा 2 ते 15 लॉक)"}
             </h2>
-            {!unlocked && (
-              <button
-                type="button"
-                onClick={() => setUnlockOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5D9C3] bg-white px-4 py-2 text-sm font-bold text-[#133322] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:shadow-md"
-              >
-                <KeyRound className="size-4 shrink-0 text-[#D97706]" aria-hidden="true" />
-                <span>ई-बुक अनलॉक करा (Unlock E-Book)</span>
-              </button>
-            )}
           </div>
         </Reveal>
         <ol className="grid gap-3.5 sm:grid-cols-2">
